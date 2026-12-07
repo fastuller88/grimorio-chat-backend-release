@@ -1,0 +1,40 @@
+info:
+  name: Owner creates a durable assistant response
+  type: http
+  seq: 3
+  tags:
+    - phase-3
+    - acceptance
+http:
+  method: POST
+  url: '{{baseUrl}}/v1/conversations/{{responseConversationId}}/responses'
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: X-Grimorio-Owner-Id
+      value: bruno-response-owner
+  body:
+    type: json
+    data: |-
+      {
+        "clientResponseId": "bruno-response-1",
+        "sourceMessageId": "{{responseSourceMessageId}}"
+      }
+  auth: inherit
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        bru.setVar("assistantResponseId", res.body.id);
+    - type: tests
+      code: |-
+        test("creates a pending durable response", function() {
+          expect(res.status).to.equal(201);
+          expect(res.body.status).to.equal("pending");
+          expect(res.body.sequence).to.equal(0);
+          expect(res.body.sourceMessageId).to.equal(bru.getVar("responseSourceMessageId"));
+          expect(res.body.content).to.equal(null);
+        });
+settings:
+  encodeUrl: true
+  timeout: 5000

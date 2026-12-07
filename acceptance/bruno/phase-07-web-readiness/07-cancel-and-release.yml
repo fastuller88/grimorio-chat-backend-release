@@ -1,0 +1,25 @@
+info:
+  name: Cancel and release the active response
+  type: http
+  seq: 7
+  tags:
+    - phase-7
+    - acceptance
+http:
+  method: POST
+  url: '{{baseUrl}}/v1/conversations/{{webConversationId}}/responses/{{webResponseId}}/cancel'
+  headers:
+    - name: X-Grimorio-Owner-Id
+      value: bruno-web-owner
+  auth: inherit
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("persists cancellation and releases the response lease", function() {
+          expect(res.status).to.equal(200);
+          expect(res.body.status).to.equal("cancelled");
+        });
+settings:
+  encodeUrl: true
+  timeout: 5000

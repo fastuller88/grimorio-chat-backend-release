@@ -1,0 +1,26 @@
+info:
+  name: Foreign owner cannot read response state
+  type: http
+  seq: 7
+  tags:
+    - phase-3
+    - security
+http:
+  method: GET
+  url: '{{baseUrl}}/v1/conversations/{{responseConversationId}}/responses/{{assistantResponseId}}'
+  headers:
+    - name: X-Grimorio-Owner-Id
+      value: bruno-response-foreign
+  auth: inherit
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("does not expose foreign response state", function() {
+          expect(res.status).to.equal(404);
+          expect(res.body.error.code).to.equal("response_not_found");
+          expect(res.body).to.not.have.property("content");
+        });
+settings:
+  encodeUrl: true
+  timeout: 5000

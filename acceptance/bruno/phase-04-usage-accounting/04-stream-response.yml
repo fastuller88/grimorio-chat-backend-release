@@ -1,0 +1,31 @@
+info:
+  name: Owner completes a usage-accounted response
+  type: http
+  seq: 4
+  tags:
+    - phase-4-1
+    - sse
+http:
+  method: GET
+  url: '{{baseUrl}}/v1/conversations/{{usageConversationId}}/responses/{{usageResponseId}}/events'
+  headers:
+    - name: Accept
+      value: text/event-stream
+    - name: X-Grimorio-Owner-Id
+      value: bruno-usage-owner
+  auth: inherit
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("does not expose internal usage through SSE", function() {
+          const body = typeof res.body === "string" ? res.body : JSON.stringify(res.body);
+          expect(res.status).to.equal(200);
+          expect(body).to.include("response.completed");
+          expect(body).to.not.include("usage");
+          expect(body).to.not.include("TokenCount");
+          expect(body).to.not.include("deterministic-v1");
+        });
+settings:
+  encodeUrl: true
+  timeout: 5000

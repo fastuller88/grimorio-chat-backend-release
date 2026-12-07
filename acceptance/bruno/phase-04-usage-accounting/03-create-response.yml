@@ -1,0 +1,40 @@
+info:
+  name: Owner creates a usage-accounted response
+  type: http
+  seq: 3
+  tags:
+    - phase-4-1
+    - acceptance
+http:
+  method: POST
+  url: '{{baseUrl}}/v1/conversations/{{usageConversationId}}/responses'
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: X-Grimorio-Owner-Id
+      value: bruno-usage-owner
+  body:
+    type: json
+    data: |-
+      {
+        "clientResponseId": "bruno-usage-response-1",
+        "sourceMessageId": "{{usageSourceMessageId}}"
+      }
+  auth: inherit
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        bru.setVar("usageResponseId", res.body.id);
+    - type: tests
+      code: |-
+        test("keeps internal accounting out of the pending contract", function() {
+          expect(res.status).to.equal(201);
+          expect(res.body.status).to.equal("pending");
+          expect(res.body).to.not.have.property("usage");
+          expect(res.body).to.not.have.property("model");
+          expect(res.body).to.not.have.property("totalTokenCount");
+        });
+settings:
+  encodeUrl: true
+  timeout: 5000

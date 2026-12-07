@@ -1,0 +1,36 @@
+info:
+  name: Owner appends a cancellation source message
+  type: http
+  seq: 8
+  tags:
+    - phase-3
+    - cancellation
+http:
+  method: POST
+  url: '{{baseUrl}}/v1/conversations/{{responseConversationId}}/messages'
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: X-Grimorio-Owner-Id
+      value: bruno-response-owner
+  body:
+    type: json
+    data: |-
+      {
+        "clientMessageId": "bruno-response-source-2",
+        "content": "cancel the next deterministic response"
+      }
+  auth: inherit
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        bru.setVar("cancelSourceMessageId", res.body.id);
+    - type: tests
+      code: |-
+        test("creates a new response source", function() {
+          expect(res.status).to.equal(201);
+        });
+settings:
+  encodeUrl: true
+  timeout: 5000

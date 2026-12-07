@@ -1,0 +1,37 @@
+info:
+  name: Owner creates a cancellable response
+  type: http
+  seq: 9
+  tags:
+    - phase-3
+    - cancellation
+http:
+  method: POST
+  url: '{{baseUrl}}/v1/conversations/{{responseConversationId}}/responses'
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: X-Grimorio-Owner-Id
+      value: bruno-response-owner
+  body:
+    type: json
+    data: |-
+      {
+        "clientResponseId": "bruno-response-cancel",
+        "sourceMessageId": "{{cancelSourceMessageId}}"
+      }
+  auth: inherit
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        bru.setVar("cancelResponseId", res.body.id);
+    - type: tests
+      code: |-
+        test("creates a pending response to cancel", function() {
+          expect(res.status).to.equal(201);
+          expect(res.body.status).to.equal("pending");
+        });
+settings:
+  encodeUrl: true
+  timeout: 5000

@@ -1,0 +1,38 @@
+info:
+  name: Interpret temporary synthetic image
+  type: http
+  seq: 3
+  tags:
+    - phase-7
+    - acceptance
+http:
+  method: POST
+  url: '{{baseUrl}}/v1/image-interpretations'
+  headers:
+    - name: X-Grimorio-Owner-Id
+      value: bruno-temporary-media-owner
+  body:
+    type: multipart-form
+    data:
+      - name: clientInterpretationId
+        value: bruno-image-1
+        type: text
+      - name: instruction
+        value: Describe únicamente lo visible
+        type: text
+      - name: image
+        value:
+          - phase-07-temporary-media/fixtures/synthetic.webp
+        type: file
+  auth: inherit
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("returns editable image interpretation text", function() {
+          expect(res.status).to.equal(200);
+          expect(res.body.text).to.equal("Interpretación sintética de la imagen para pruebas.");
+        });
+settings:
+  encodeUrl: true
+  timeout: 5000

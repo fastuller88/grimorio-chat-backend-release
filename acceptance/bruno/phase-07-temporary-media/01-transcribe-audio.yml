@@ -1,0 +1,38 @@
+info:
+  name: Transcribe temporary synthetic audio
+  type: http
+  seq: 1
+  tags:
+    - phase-7
+    - acceptance
+http:
+  method: POST
+  url: '{{baseUrl}}/v1/audio-transcriptions'
+  headers:
+    - name: X-Grimorio-Owner-Id
+      value: bruno-temporary-media-owner
+  body:
+    type: multipart-form
+    data:
+      - name: clientTranscriptionId
+        value: bruno-audio-1
+        type: text
+      - name: language
+        value: es
+        type: text
+      - name: audio
+        value:
+          - phase-07-temporary-media/fixtures/synthetic.mp3
+        type: file
+  auth: inherit
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("returns editable transcription text", function() {
+          expect(res.status).to.equal(200);
+          expect(res.body.text).to.equal("Transcripción sintética para pruebas.");
+        });
+settings:
+  encodeUrl: true
+  timeout: 5000

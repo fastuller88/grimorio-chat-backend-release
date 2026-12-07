@@ -1,0 +1,26 @@
+info:
+  name: Foreign owner cannot list messages
+  type: http
+  seq: 10
+  tags:
+    - phase-2
+    - security
+http:
+  method: GET
+  url: '{{baseUrl}}/v1/conversations/{{conversationId}}/messages'
+  headers:
+    - name: X-Grimorio-Owner-Id
+      value: bruno-owner-b
+  auth: inherit
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("does not expose foreign messages", function() {
+          expect(res.status).to.equal(404);
+          expect(res.body.error.code).to.equal("conversation_not_found");
+          expect(res.body).to.not.have.property("items");
+        });
+settings:
+  encodeUrl: true
+  timeout: 5000

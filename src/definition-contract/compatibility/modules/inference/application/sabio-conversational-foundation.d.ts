@@ -1,0 +1,5 @@
+export declare const SABIO_CONVERSATIONAL_FOUNDATION_ID: string;
+export declare const SABIO_CONVERSATIONAL_FOUNDATION_VERSION: string;
+export declare const SABIO_CONVERSATIONAL_FOUNDATION_STATUS: string;
+export declare const SABIO_CONVERSATIONAL_FOUNDATION_CONTENT: string;
+export declare const SABIO_CONVERSATIONAL_FOUNDATION_CONTENT_HASH: string;

@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "target": "ES2023",
+    "lib": ["ES2023"],
+    "types": ["node"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "declaration": true,
+    "rootDir": "src",
+    "outDir": "artifacts/definition-contract",
+    "noEmitOnError": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true
+  },
+  "include": [
+    "src/definition-contract/**/*.ts",
+    "src/demo-definition/**/*.ts",
+    "src/modules/inference/infrastructure/selectable-language-model.adapter.ts",
+    "src/modules/inference/infrastructure/openai-response-stream.adapter.ts"
+  ]
+}

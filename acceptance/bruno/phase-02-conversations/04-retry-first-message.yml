@@ -1,0 +1,34 @@
+info:
+  name: Equivalent retry returns the durable message
+  type: http
+  seq: 4
+  tags:
+    - phase-2
+    - acceptance
+http:
+  method: POST
+  url: '{{baseUrl}}/v1/conversations/{{conversationId}}/messages'
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: X-Grimorio-Owner-Id
+      value: bruno-owner-a
+  body:
+    type: json
+    data: |-
+      {
+        "clientMessageId": "bruno-message-1",
+        "content": "first acceptance message"
+      }
+  auth: inherit
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("returns the original message for an equivalent retry", function() {
+          expect(res.status).to.equal(200);
+          expect(res.body.id).to.equal(bru.getVar("firstMessageId"));
+        });
+settings:
+  encodeUrl: true
+  timeout: 5000

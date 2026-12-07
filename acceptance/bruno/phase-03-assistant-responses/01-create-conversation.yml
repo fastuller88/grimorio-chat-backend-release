@@ -1,0 +1,33 @@
+info:
+  name: Owner creates a response conversation
+  type: http
+  seq: 1
+  tags:
+    - phase-3
+    - acceptance
+http:
+  method: POST
+  url: '{{baseUrl}}/v1/conversations'
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: X-Grimorio-Owner-Id
+      value: bruno-response-owner
+  body:
+    type: json
+    data: '{}'
+  auth: inherit
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        bru.setVar("responseConversationId", res.body.id);
+    - type: tests
+      code: |-
+        test("creates the Phase 3 conversation", function() {
+          expect(res.status).to.equal(201);
+          expect(res.body.id).to.be.a("string").and.not.be.empty;
+        });
+settings:
+  encodeUrl: true
+  timeout: 5000

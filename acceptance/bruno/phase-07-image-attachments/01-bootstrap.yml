@@ -1,0 +1,23 @@
+info:
+  name: Bootstrap an image conversation
+  type: http
+  seq: 1
+  tags: [phase-7, acceptance]
+http:
+  method: PUT
+  url: '{{baseUrl}}/v1/bootstrap'
+  headers:
+    - name: X-Grimorio-Owner-Id
+      value: bruno-image-attachment-owner
+  auth: inherit
+runtime:
+  scripts:
+    - type: after-response
+      code: bru.setVar("imageConversationId", res.body.conversation.id);
+    - type: tests
+      code: |-
+        test("returns an owned conversation", function() {
+          expect(res.status).to.equal(200);
+          expect(res.body.conversation.id).to.be.a("string");
+        });
+settings: { encodeUrl: true, timeout: 5000 }

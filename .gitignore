@@ -1,0 +1,23 @@
+node_modules/
+.pnpm-store/
+dist/
+coverage/
+artifacts/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+.idea/
+.vscode/
+
+# Private evaluation mounts: never commit or include in a build context.
+/evals
+/test/fixtures
+/docs/product
+
+# Review artifacts must not be published.
+/dist/
+/artifacts/
+/playwright-report/
+/test-results/

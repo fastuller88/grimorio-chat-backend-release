@@ -1,0 +1,35 @@
+info:
+  name: Upload a private conversation image
+  type: http
+  seq: 2
+  tags: [phase-7, acceptance]
+http:
+  method: POST
+  url: '{{baseUrl}}/v1/conversations/{{imageConversationId}}/image-attachments'
+  headers:
+    - name: X-Grimorio-Owner-Id
+      value: bruno-image-attachment-owner
+  body:
+    type: multipart-form
+    data:
+      - name: clientAttachmentId
+        value: bruno-conversation-image-1
+        type: text
+      - name: image
+        value:
+          - phase-07-temporary-media/fixtures/synthetic.webp
+        type: file
+  auth: inherit
+runtime:
+  scripts:
+    - type: after-response
+      code: bru.setVar("imageAttachmentId", res.body.id);
+    - type: tests
+      code: |-
+        test("returns private image metadata", function() {
+          expect([200, 201]).to.include(res.status);
+          expect(res.body.conversationId).to.equal(bru.getVar("imageConversationId"));
+          expect(res.body.mediaType).to.equal("image/webp");
+          expect(res.body).not.to.have.property("bytes");
+        });
+settings: { encodeUrl: true, timeout: 5000 }

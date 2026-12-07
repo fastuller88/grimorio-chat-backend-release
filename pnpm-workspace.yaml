@@ -1,0 +1,10 @@
+allowBuilds:
+  '@scarf/scarf': false
+  cpu-features: false
+  protobufjs: false
+  ssh2: false
+  unrs-resolver: false
+overrides:
+  axios: 1.16.0
+  form-data: 4.0.6
+  uuid: 11.1.1
