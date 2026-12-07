@@ -87,6 +87,20 @@ invalid definitions stop startup; there is no silent substitute personality. Mou
 and assets read-only and keep them out of the application image. See [operations](docs/operations.md)
 and the [definition boundary](docs/definition-boundary.md) for deployment responsibilities.
 
+## Delivery and development tooling
+
+MCP-connected GitHub and browser tools support repository review and local verification; they
+operate outside the assistant runtime. The original backend GitHub Actions pipeline stages fast
+PR checks, extended integration/API/Bruno checks, artifact generation, a maintainer approval gate
+and post-merge build verification.
+
+The application has a multi-stage, non-root Docker runtime. The private core and knowledge are
+provisioned separately from the image. The inspected pipeline validates changes; it does not yet
+prove automated production delivery, and its workflows have not been transferred to this release.
+
+See [MCP, pipeline and deployment](docs/delivery-pipeline.md) for diagrams, verified mechanisms and
+the distinction between the original setup and the separated release.
+
 ## Development and verification
 
 The project uses repository instructions and focused review practices to guide AI-assisted work:
