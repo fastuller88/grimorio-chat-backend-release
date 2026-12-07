@@ -1,0 +1,6 @@
+dist/
+coverage/
+artifacts/
+.worktrees/
+pnpm-lock.yaml
+Dockerfile

@@ -1,0 +1,37 @@
+info:
+  name: Owner appends the response source message
+  type: http
+  seq: 2
+  tags:
+    - phase-3
+    - acceptance
+http:
+  method: POST
+  url: '{{baseUrl}}/v1/conversations/{{responseConversationId}}/messages'
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: X-Grimorio-Owner-Id
+      value: bruno-response-owner
+  body:
+    type: json
+    data: |-
+      {
+        "clientMessageId": "bruno-response-source-1",
+        "content": "organize the Phase 3 acceptance notes"
+      }
+  auth: inherit
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        bru.setVar("responseSourceMessageId", res.body.id);
+    - type: tests
+      code: |-
+        test("creates the owned response source", function() {
+          expect(res.status).to.equal(201);
+          expect(res.body.role).to.equal("user");
+        });
+settings:
+  encodeUrl: true
+  timeout: 5000

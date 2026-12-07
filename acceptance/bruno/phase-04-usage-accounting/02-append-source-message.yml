@@ -1,0 +1,37 @@
+info:
+  name: Owner appends a synthetic usage source
+  type: http
+  seq: 2
+  tags:
+    - phase-4-1
+    - acceptance
+http:
+  method: POST
+  url: '{{baseUrl}}/v1/conversations/{{usageConversationId}}/messages'
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: X-Grimorio-Owner-Id
+      value: bruno-usage-owner
+  body:
+    type: json
+    data: |-
+      {
+        "clientMessageId": "bruno-usage-source-1",
+        "content": "verify private inference metering"
+      }
+  auth: inherit
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        bru.setVar("usageSourceMessageId", res.body.id);
+    - type: tests
+      code: |-
+        test("creates a synthetic owned source", function() {
+          expect(res.status).to.equal(201);
+          expect(res.body.role).to.equal("user");
+        });
+settings:
+  encodeUrl: true
+  timeout: 5000

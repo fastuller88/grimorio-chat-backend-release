@@ -1,0 +1,5 @@
+export declare const SABIO_NATURAL_CONVERSATION_POLICY_ID: string;
+export declare const SABIO_NATURAL_CONVERSATION_POLICY_VERSION: string;
+export declare const SABIO_NATURAL_CONVERSATION_POLICY_STATUS: string;
+export declare const SABIO_NATURAL_CONVERSATION_POLICY_CONTENT: string;
+export declare const SABIO_NATURAL_CONVERSATION_POLICY_CONTENT_HASH: string;

@@ -1,0 +1,138 @@
+{
+  "version": "validation-capabilities-v2",
+  "fullEscalation": {
+    "exact": [
+      "package.json",
+      "pnpm-lock.yaml",
+      "tsconfig.json",
+      "eslint.config.mjs",
+      ".node-version",
+      "jest.base.cjs",
+      "jest.config.cjs",
+      "jest.integration.config.cjs",
+      "jest.contract.config.cjs",
+      "jest.e2e.config.cjs",
+      "src/app.module.ts",
+      "src/modules/memory/memory.module.ts",
+      "src/modules/conversations/conversations.module.ts"
+    ],
+    "prefixes": [".github/workflows/", "src/bootstrap/", "src/config/", "src/openapi/"],
+    "contains": ["/api/", ".controller.", ".dto.", "memory.errors"]
+  },
+  "capabilities": {
+    "memory-policy": {
+      "level": "inner-loop",
+      "validationPaths": [
+        "src/modules/memory/evolution/application",
+        "src/modules/memory/evolution/domain"
+      ],
+      "prefixes": [
+        "src/modules/memory/evolution/application/",
+        "src/modules/memory/evolution/domain/"
+      ],
+      "tests": [
+        "src/modules/memory/evolution/application/memory-evolution.spec.ts",
+        "src/modules/memory/evolution/application/memory-curator-rate-card.spec.ts"
+      ]
+    },
+    "memory-provider-contract": {
+      "level": "feature-gate",
+      "contains": ["memory-curator-request", "openai-memory-curator", "memory-proposal-validator"],
+      "tests": [
+        "src/modules/memory/evolution/application/memory-evolution.spec.ts",
+        "src/modules/memory/evolution/application/memory-curator-rate-card.spec.ts",
+        "src/modules/memory/evolution/infrastructure/openai-memory-curator.spec.ts"
+      ]
+    },
+    "memory-runner": {
+      "level": "preflight",
+      "exact": [
+        "scripts/memory-evolution-live-lib.cjs",
+        "scripts/rescore-memory-curator-human-canary.cjs"
+      ],
+      "validationPaths": [
+        "scripts/run-memory-curator-runtime-shadow-v1-2-canary.cjs",
+        "scripts/memory-curator-runtime-shadow-v1-2-attempt.cjs"
+      ],
+      "prefixes": ["scripts/memory-curator-", "scripts/run-memory-", "scripts/prepare-memory-"],
+      "tests": [
+        "test/scripts/memory-curator-runtime-shadow-v1-2-canary.test.cjs",
+        "test/scripts/memory-evolution-live.test.cjs"
+      ],
+      "preflight": "eval:memory-evolution:runtime-shadow-v1-2-canary-prepare"
+    },
+    "memory-persistence": {
+      "level": "feature-gate",
+      "includes": ["memory-policy"],
+      "validationPaths": ["src/modules/memory/evolution/infrastructure/persistence"],
+      "prefixes": ["src/modules/memory/evolution/infrastructure/persistence/"],
+      "tests": ["src/modules/memory/evolution/application/memory-evolution.spec.ts"],
+      "integration": [
+        "test/integration/memory-evolution-candidate-write.integration-spec.ts",
+        "test/integration/memory-evolution-related-selection.integration-spec.ts"
+      ]
+    },
+    "memory-outbox": {
+      "level": "feature-gate",
+      "includes": ["conversation-observer"],
+      "validationPaths": [
+        "src/modules/conversations/application/process-user-message-outbox.ts",
+        "src/modules/conversations/infrastructure/system/user-message-outbox-worker.ts"
+      ],
+      "contains": ["user-message-outbox", "process-user-message-outbox"],
+      "tests": [
+        "src/modules/conversations/application/process-user-message-outbox.spec.ts",
+        "src/modules/conversations/infrastructure/system/user-message-outbox-worker.spec.ts"
+      ],
+      "integration": ["test/integration/user-message-outbox.integration-spec.ts"]
+    },
+    "memory-budget": {
+      "level": "feature-gate",
+      "contains": ["memory-pilot-budget"],
+      "tests": [
+        "src/modules/memory/evolution/application/memory-curator-rate-card.spec.ts",
+        "src/modules/memory/evolution/application/memory-evolution.spec.ts"
+      ],
+      "integration": ["test/integration/memory-pilot-safety.integration-spec.ts"]
+    },
+    "memory-breaker": {
+      "level": "feature-gate",
+      "contains": ["memory-curator-circuit"],
+      "tests": ["src/modules/memory/evolution/application/memory-evolution.spec.ts"],
+      "integration": ["test/integration/memory-pilot-safety.integration-spec.ts"]
+    },
+    "conversation-observer": {
+      "level": "feature-gate",
+      "contains": ["user-message-observer", "grimorio-scope-resolver", "append-user-message"],
+      "tests": [
+        "src/modules/conversations/application/append-user-message.use-case.spec.ts",
+        "src/modules/conversations/application/repository-grimorio-scope-resolver.spec.ts",
+        "src/modules/memory/evolution/application/memory-evolution.spec.ts"
+      ]
+    },
+    "config": {
+      "level": "full",
+      "prefixes": ["src/config/"],
+      "tests": ["src/config/validate-environment.spec.ts"]
+    },
+    "public-api": {
+      "level": "full",
+      "contains": ["/api/", ".controller.", ".dto.", "memory.errors"],
+      "tests": ["test/contract/openapi.contract-spec.ts"]
+    },
+    "repository-tooling": {
+      "level": "feature-gate",
+      "exact": [
+        "config/validation-capabilities.json",
+        "package.json",
+        "pnpm-lock.yaml",
+        "scripts/select-validation-plan.cjs"
+      ],
+      "prefixes": [".github/workflows/"],
+      "tests": [
+        "test/scripts/run-focused-validation.test.cjs",
+        "test/scripts/select-validation-plan.test.cjs"
+      ]
+    }
+  }
+}

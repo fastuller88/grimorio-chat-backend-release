@@ -1,0 +1,15 @@
+.git
+.github
+.agents
+node_modules
+dist
+coverage
+artifacts
+.env
+.env.*
+*.log
+
+# Private evaluation mounts: never commit or include in a build context.
+/evals
+/test/fixtures
+/docs/product

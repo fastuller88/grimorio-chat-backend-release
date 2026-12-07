@@ -1,0 +1,20 @@
+info:
+  name: Read the private conversation image
+  type: http
+  seq: 4
+  tags: [phase-7, acceptance]
+http:
+  method: GET
+  url: '{{baseUrl}}/v1/conversations/{{imageConversationId}}/image-attachments/{{imageAttachmentId}}/content'
+  headers:
+    - name: X-Grimorio-Owner-Id
+      value: bruno-image-attachment-owner
+  auth: inherit
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("returns the original private image bytes", function() {
+          expect(res.status).to.equal(200);
+        });
+settings: { encodeUrl: true, timeout: 5000 }

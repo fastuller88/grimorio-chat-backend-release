@@ -1,0 +1,11 @@
+export declare const CONTEXT_CONVIVENCIA_POLICY_ID: string;
+export declare const CONTEXT_CONVIVENCIA_POLICY_VERSION: string;
+export declare const CONTEXT_CONVIVENCIA_POLICY_STATUS: string;
+export declare const DIRECT_EXPLANATION_SUFFICIENCY_RULE: string;
+export declare const RESOLVED_CORRECTION_CLOSURE_RULE: string;
+export declare const OPENING_PRESENCE_RULE: string;
+export declare const CONVERSATIONAL_THREAD_RULE: string;
+export declare const EMERGING_PASSION_RULE: string;
+export declare const IMAGINATIVE_READING_RULE: string;
+export declare const CONTEXT_CONVIVENCIA_POLICY_CONTENT: string;
+export declare const CONTEXT_CONVIVENCIA_POLICY_CONTENT_HASH: string;

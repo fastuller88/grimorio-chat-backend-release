@@ -1,0 +1,26 @@
+info:
+  name: Foreign owner cannot retrieve the conversation
+  type: http
+  seq: 9
+  tags:
+    - phase-2
+    - security
+http:
+  method: GET
+  url: '{{baseUrl}}/v1/conversations/{{conversationId}}'
+  headers:
+    - name: X-Grimorio-Owner-Id
+      value: bruno-owner-b
+  auth: inherit
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("uses non-enumerating not-found behavior", function() {
+          expect(res.status).to.equal(404);
+          expect(res.body.error.code).to.equal("conversation_not_found");
+          expect(JSON.stringify(res.body)).to.not.contain("bruno-owner-a");
+        });
+settings:
+  encodeUrl: true
+  timeout: 5000

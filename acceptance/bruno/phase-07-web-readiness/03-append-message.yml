@@ -1,0 +1,37 @@
+info:
+  name: Append a canonical conversation message
+  type: http
+  seq: 3
+  tags:
+    - phase-7
+    - acceptance
+http:
+  method: POST
+  url: '{{baseUrl}}/v1/conversations/{{webConversationId}}/messages'
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: X-Grimorio-Owner-Id
+      value: bruno-web-owner
+  body:
+    type: json
+    data: |-
+      {
+        "clientMessageId": "bruno-web-message-1",
+        "content": "Continue my canonical conversation"
+      }
+  auth: inherit
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        bru.setVar("webSourceMessageId", res.body.id);
+    - type: tests
+      code: |-
+        test("persists the owned source message", function() {
+          expect(res.status).to.equal(201);
+          expect(res.body.conversationId).to.equal(bru.getVar("webConversationId"));
+        });
+settings:
+  encodeUrl: true
+  timeout: 5000

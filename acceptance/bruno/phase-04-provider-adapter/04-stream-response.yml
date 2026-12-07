@@ -1,0 +1,33 @@
+info:
+  name: Owner streams the provider-neutral lifecycle
+  type: http
+  seq: 4
+  tags:
+    - phase-4
+    - sse
+http:
+  method: GET
+  url: '{{baseUrl}}/v1/conversations/{{providerConversationId}}/responses/{{providerResponseId}}/events'
+  headers:
+    - name: Accept
+      value: text/event-stream
+    - name: X-Grimorio-Owner-Id
+      value: bruno-provider-owner
+  auth: inherit
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("preserves the Phase 3 SSE contract without provider structures", function() {
+          const body = typeof res.body === "string" ? res.body : JSON.stringify(res.body);
+          expect(res.status).to.equal(200);
+          expect(body).to.include("response.started");
+          expect(body).to.include("response.delta");
+          expect(body).to.include("response.completed");
+          expect(body).to.not.include("response.output_text.delta");
+          expect(body).to.not.include("gpt-");
+          expect(body).to.not.include("usage");
+        });
+settings:
+  encodeUrl: true
+  timeout: 5000

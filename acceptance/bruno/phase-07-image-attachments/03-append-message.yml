@@ -1,0 +1,32 @@
+info:
+  name: Associate the image with a user message
+  type: http
+  seq: 3
+  tags: [phase-7, acceptance]
+http:
+  method: POST
+  url: '{{baseUrl}}/v1/conversations/{{imageConversationId}}/messages'
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: X-Grimorio-Owner-Id
+      value: bruno-image-attachment-owner
+  body:
+    type: json
+    data: |-
+      {
+        "clientMessageId": "bruno-image-message-1",
+        "imageAttachmentId": "{{imageAttachmentId}}"
+      }
+  auth: inherit
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("persists only attachment metadata on the message", function() {
+          expect([200, 201]).to.include(res.status);
+          expect(res.body.imageAttachment.id).to.equal(bru.getVar("imageAttachmentId"));
+          expect(res.body.imageAttachment.mediaType).to.equal("image/webp");
+          expect(res.body.content).to.equal(null);
+        });
+settings: { encodeUrl: true, timeout: 5000 }

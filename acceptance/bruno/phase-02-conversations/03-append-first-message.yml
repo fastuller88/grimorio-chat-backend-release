@@ -1,0 +1,39 @@
+info:
+  name: Owner appends the first message
+  type: http
+  seq: 3
+  tags:
+    - phase-2
+    - acceptance
+http:
+  method: POST
+  url: '{{baseUrl}}/v1/conversations/{{conversationId}}/messages'
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: X-Grimorio-Owner-Id
+      value: bruno-owner-a
+  body:
+    type: json
+    data: |-
+      {
+        "clientMessageId": "bruno-message-1",
+        "content": "first acceptance message"
+      }
+  auth: inherit
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        bru.setVar("firstMessageId", res.body.id);
+    - type: tests
+      code: |-
+        test("creates a user message", function() {
+          expect(res.status).to.equal(201);
+          expect(res.body.conversationId).to.equal(bru.getVar("conversationId"));
+          expect(res.body.clientMessageId).to.equal("bruno-message-1");
+          expect(res.body.role).to.equal("user");
+        });
+settings:
+  encodeUrl: true
+  timeout: 5000

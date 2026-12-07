@@ -1,0 +1,29 @@
+info:
+  name: Owner gets a response without internal usage fields
+  type: http
+  seq: 5
+  tags:
+    - phase-4-1
+    - acceptance
+http:
+  method: GET
+  url: '{{baseUrl}}/v1/conversations/{{usageConversationId}}/responses/{{usageResponseId}}'
+  headers:
+    - name: X-Grimorio-Owner-Id
+      value: bruno-usage-owner
+  auth: inherit
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("keeps usage private while preserving the completed contract", function() {
+          expect(res.status).to.equal(200);
+          expect(res.body.status).to.equal("completed");
+          expect(res.body.content).to.equal("Deterministic assistant response to: verify private inference metering");
+          expect(res.body).to.not.have.property("usage");
+          expect(res.body).to.not.have.property("model");
+          expect(res.body).to.not.have.property("totalTokenCount");
+        });
+settings:
+  encodeUrl: true
+  timeout: 5000

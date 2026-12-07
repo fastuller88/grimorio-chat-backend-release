@@ -1,0 +1,35 @@
+info:
+  name: Owner creates a conversation
+  type: http
+  seq: 1
+  tags:
+    - phase-2
+    - acceptance
+http:
+  method: POST
+  url: '{{baseUrl}}/v1/conversations'
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: X-Grimorio-Owner-Id
+      value: bruno-owner-a
+  body:
+    type: json
+    data: '{}'
+  auth: inherit
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        bru.setVar("conversationId", res.body.id);
+    - type: tests
+      code: |-
+        test("creates an owned conversation", function() {
+          expect(res.status).to.equal(201);
+          expect(res.body.id).to.be.a("string").and.not.be.empty;
+          expect(res.body.createdAt).to.be.a("string").and.not.be.empty;
+          expect(res.body).to.not.have.property("ownerId");
+        });
+settings:
+  encodeUrl: true
+  timeout: 5000

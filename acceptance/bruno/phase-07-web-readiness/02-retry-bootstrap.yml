@@ -1,0 +1,25 @@
+info:
+  name: Retry canonical bootstrap
+  type: http
+  seq: 2
+  tags:
+    - phase-7
+    - acceptance
+http:
+  method: PUT
+  url: '{{baseUrl}}/v1/bootstrap'
+  headers:
+    - name: X-Grimorio-Owner-Id
+      value: bruno-web-owner
+  auth: inherit
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("returns the same canonical conversation", function() {
+          expect(res.status).to.equal(200);
+          expect(res.body.conversation.id).to.equal(bru.getVar("webConversationId"));
+        });
+settings:
+  encodeUrl: true
+  timeout: 5000

@@ -1,0 +1,31 @@
+info:
+  name: Owner streams the deterministic response
+  type: http
+  seq: 5
+  tags:
+    - phase-3
+    - sse
+http:
+  method: GET
+  url: '{{baseUrl}}/v1/conversations/{{responseConversationId}}/responses/{{assistantResponseId}}/events'
+  headers:
+    - name: Accept
+      value: text/event-stream
+    - name: X-Grimorio-Owner-Id
+      value: bruno-response-owner
+  auth: inherit
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("emits the stable response lifecycle", function() {
+          const body = typeof res.body === "string" ? res.body : JSON.stringify(res.body);
+          expect(res.status).to.equal(200);
+          expect(body).to.include("response.started");
+          expect(body).to.include("response.delta");
+          expect(body).to.include("response.completed");
+          expect(body).to.not.include("response.failed");
+        });
+settings:
+  encodeUrl: true
+  timeout: 5000

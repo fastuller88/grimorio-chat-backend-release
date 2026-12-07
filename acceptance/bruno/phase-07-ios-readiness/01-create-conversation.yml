@@ -1,0 +1,23 @@
+info:
+  name: Create an owned conversation for mobile reads
+  type: http
+  seq: 1
+http:
+  method: POST
+  url: '{{baseUrl}}/v1/conversations'
+  headers:
+    - name: X-Grimorio-Owner-Id
+      value: bruno-ios-owner
+  body:
+    type: json
+    data: '{}'
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        bru.setVar("iosConversationId", res.body.id);
+    - type: tests
+      code: |-
+        test("creates an owned conversation", function() {
+          expect(res.status).to.equal(201);
+        });
