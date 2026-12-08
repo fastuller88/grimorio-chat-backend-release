@@ -117,5 +117,5 @@ Explore the [architecture](docs/architecture.md), [API](docs/api.md),
 [message flow](docs/message-flow.md), and
 [web client](https://github.com/fastuller88/grimorio-chat-frontend-release).
 
-_Release candidate under private review. The core and research remain private; this documentation
-contains neither the assistant's knowledge nor its identity instructions._
+_This public repository contains the reusable backend runtime. The assistant core, knowledge,
+and research remain private and are provisioned separately._
